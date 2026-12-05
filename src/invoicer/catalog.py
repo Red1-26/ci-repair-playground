@@ -29,8 +29,6 @@ def find_product(code: str) -> Product | None:
 
 
 def line_for(code: str, quantity: int = 1) -> Line:
-    """An invoice line for a catalog product; an unknown code raises KeyError."""
+    """An invoice line for a catalog product."""
     product = find_product(code)
-    if product is None:
-        raise KeyError(f"unknown product code: {code!r}")
     return Line(product.name, product.unit_price, quantity)
