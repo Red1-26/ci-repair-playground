@@ -47,8 +47,8 @@ class Invoice:
         return to_cents(self.subtotal() * self.discount_percent / 100)
 
     def vat(self) -> Decimal:
-        """VAT on the subtotal minus the discount."""
-        return to_cents((self.subtotal() - self.discount()) * self.vat_rate)
+        """VAT on the subtotal."""
+        return to_cents(self.subtotal() * self.vat_rate)
 
     def total(self) -> Decimal:
         return self.subtotal() - self.discount() + self.vat()
