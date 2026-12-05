@@ -1,5 +1,6 @@
 """A small product catalog, and invoice lines built from it."""
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from decimal import Decimal
 
@@ -21,6 +22,11 @@ CATALOG: dict[str, Product] = {
         Product("INK", "Ink cartridge", Decimal("12.90")),
     )
 }
+
+
+def codes() -> list[str]:
+    """The catalog's product codes, sorted."""
+    return sorted(CATALOG)
 
 
 def find_product(code: str) -> Product | None:

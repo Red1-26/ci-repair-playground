@@ -2,7 +2,7 @@ from decimal import Decimal
 
 import pytest
 
-from invoicer.catalog import find_product, line_for
+from invoicer.catalog import codes, find_product, line_for
 
 
 def test_find_product_ignores_case_and_spaces() -> None:
@@ -22,3 +22,7 @@ def test_line_for_uses_the_catalog_price() -> None:
 def test_line_for_an_unknown_code_raises_key_error() -> None:
     with pytest.raises(KeyError):
         line_for("NOPE")
+
+
+def test_codes_are_sorted() -> None:
+    assert codes() == ["INK", "NB-A5", "PEN"]
